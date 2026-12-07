@@ -9,8 +9,8 @@ import tv.own.owntv.core.theme.OwnTVPalette
 // because the mobile app paints the same regions.
 val ContentPanelFill: Color
     @Composable @ReadOnlyComposable get() =
-        Color(if (tv.own.owntv.ui.theme.LocalStagePalette.current.isLight) OwnTVPalette.LightContentPanel else OwnTVPalette.DarkContentPanel)
+        Color(if (tv.own.owntv.ui.theme.LocalStagePalette.current.isLight) OwnTVPalette.LightContentPanel else 0xFF111113L) // IPTV Player
 
 val PreviewPanelFill: Color
     @Composable @ReadOnlyComposable get() =
-        Color(if (tv.own.owntv.ui.theme.LocalStagePalette.current.isLight) OwnTVPalette.LightPreviewPanel else OwnTVPalette.DarkPreviewPanel)
+        Color(if (tv.own.owntv.ui.theme.LocalStagePalette.current.isLight) OwnTVPalette.LightPreviewPanel else 0xFF1A1A1EL) // IPTV Player

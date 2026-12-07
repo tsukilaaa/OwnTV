@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IPTV Player : remplace le logo OwnTV (même nom de ressource). -->
+<resources>
+    <string name="app_name">IPTV Player</string>
+    <string name="settings_accent_teal">Framboise</string>
+    <color name="iptv_icon_bg">#0B0B0D</color>
+    <color name="owntv_icon_bg_petrol">#0B0B0D</color>
+    <color name="owntv_icon_bg_sunflower">#0B0B0D</color>
+    <color name="owntv_icon_bg_cobalt">#0B0B0D</color>
+    <color name="owntv_icon_bg_tomato">#0B0B0D</color>
+    <color name="owntv_icon_bg_board">#0B0B0D</color>
+    <color name="owntv_icon_bg_eggshell">#0B0B0D</color>
+    <color name="owntv_icon_bg_olive">#0B0B0D</color>
+    <color name="owntv_icon_bg_olive_cream">#0B0B0D</color>
+</resources>

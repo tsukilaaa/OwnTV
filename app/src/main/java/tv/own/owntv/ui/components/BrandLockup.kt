@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -106,9 +110,12 @@ private val PixelPower = Color(CorePixelMark.POWER)
  */
 @Composable
 fun Wordmark(width: Dp, modifier: Modifier = Modifier, tv: Color = stageAccent.accent, own: Color = WordmarkCream) {
-    Box(modifier.width(width).height(width * 182f / 988f)) {
-        Image(painterResource(R.drawable.owntv_wordmark_own), null, Modifier.fillMaxSize(), colorFilter = ColorFilter.tint(own))
-        Image(painterResource(R.drawable.owntv_wordmark_tv), null, Modifier.fillMaxSize(), colorFilter = ColorFilter.tint(tv))
+    // IPTV Player : « IPTV » en clair, « Player » dans la couleur d'accent, à la place du logo « owntv ».
+    val height = width * 182f / 988f
+    val fontSize = with(LocalDensity.current) { (height * 0.78f).toSp() }
+    Row(modifier.width(width).height(height), verticalAlignment = Alignment.CenterVertically) {
+        BasicText("IPTV", style = TextStyle(color = own, fontSize = fontSize, fontWeight = FontWeight.Black), maxLines = 1, softWrap = false)
+        BasicText(" Player", style = TextStyle(color = tv, fontSize = fontSize, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
     }
 }
 

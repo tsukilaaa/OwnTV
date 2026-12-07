@@ -22,7 +22,13 @@ val AccentColor.labelRes: Int
         AccentColor.AMBER -> R.string.settings_accent_amber
     }
 
-fun AccentColor.primary(isDark: Boolean) = Color(roles(isDark).primary)
-fun AccentColor.onPrimary(isDark: Boolean) = Color(roles(isDark).onPrimary)
-fun AccentColor.primaryContainer(isDark: Boolean) = Color(roles(isDark).primaryContainer)
-fun AccentColor.onPrimaryContainer(isDark: Boolean) = Color(roles(isDark).onPrimaryContainer)
+// IPTV Player : le préréglage par défaut (TEAL) devient le rouge framboise du style « Cinéma ».
+// Les autres préréglages et la couleur personnalisée restent ceux d'OwnTV.
+fun AccentColor.primary(isDark: Boolean) =
+    if (this == AccentColor.TEAL) Color(if (isDark) 0xFFE11D48 else 0xFFBE123C) else Color(roles(isDark).primary)
+fun AccentColor.onPrimary(isDark: Boolean) =
+    if (this == AccentColor.TEAL) Color(0xFFFFFFFF) else Color(roles(isDark).onPrimary)
+fun AccentColor.primaryContainer(isDark: Boolean) =
+    if (this == AccentColor.TEAL) Color(if (isDark) 0xFF881337 else 0xFFFFE4E6) else Color(roles(isDark).primaryContainer)
+fun AccentColor.onPrimaryContainer(isDark: Boolean) =
+    if (this == AccentColor.TEAL) Color(if (isDark) 0xFFFFE4E6 else 0xFF4C0519) else Color(roles(isDark).onPrimaryContainer)

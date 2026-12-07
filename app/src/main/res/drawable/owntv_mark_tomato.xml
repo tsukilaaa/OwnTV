@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IPTV Player : remplace le logo OwnTV (même nom de ressource). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp" android:height="56dp" android:viewportWidth="56" android:viewportHeight="56">
+    <group android:translateX="-26" android:translateY="-26">
+        <path android:fillColor="#FFFFFF" android:pathData="M35,36h38a5,5 0,0 1,5 5v24a5,5 0,0 1,-5 5h-38a5,5 0,0 1,-5 -5v-24a5,5 0,0 1,5 -5zM44,74h20v3h-20z" />
+        <path android:fillColor="#E11D48" android:pathData="M49,45v16l13,-8z" />
+    </group>
+</vector>

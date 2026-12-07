@@ -17,29 +17,29 @@ import tv.own.owntv.core.theme.OwnTVPalette
  */
 
 // Brand mark color (the OwnTV play logo) — constant.
-val AccentCyan = Color(OwnTVPalette.AccentCyan)
+val AccentCyan = Color(0xFFE11D48) // IPTV Player (style Cinéma)
 
 // ---------------- DARK (M3 dark over near-black #040e0b) ----------------
-val DarkBackground = Color(OwnTVPalette.DarkBackground) // Option A — nav + inter-panel gap surface
-val DarkSurface = Color(OwnTVPalette.DarkSurface)
-val DarkSurfaceContainerLowest = Color(OwnTVPalette.DarkSurfaceContainerLowest)
-val DarkSurfaceContainerLow = Color(OwnTVPalette.DarkSurfaceContainerLow)
-val DarkSurfaceContainer = Color(OwnTVPalette.DarkSurfaceContainer)
-val DarkSurfaceContainerHigh = Color(OwnTVPalette.DarkSurfaceContainerHigh)
-val DarkSurfaceContainerHighest = Color(OwnTVPalette.DarkSurfaceContainerHighest)
-val DarkOnSurface = Color(OwnTVPalette.DarkOnSurface)
-val DarkOnSurfaceVariant = Color(OwnTVPalette.DarkOnSurfaceVariant)
-val DarkOutline = Color(OwnTVPalette.DarkOutline)
-val DarkOutlineVariant = Color(OwnTVPalette.DarkOutlineVariant)
-val DarkSecondary = Color(OwnTVPalette.DarkSecondary)
-val DarkOnSecondary = Color(OwnTVPalette.DarkOnSecondary)
-val DarkSecondaryContainer = Color(OwnTVPalette.DarkSecondaryContainer)
-val DarkOnSecondaryContainer = Color(OwnTVPalette.DarkOnSecondaryContainer)
-val DarkTertiary = Color(OwnTVPalette.DarkTertiary)
-val DarkOnTertiary = Color(OwnTVPalette.DarkOnTertiary)
-val DarkTertiaryContainer = Color(OwnTVPalette.DarkTertiaryContainer)
-val DarkOnTertiaryContainer = Color(OwnTVPalette.DarkOnTertiaryContainer)
-val DarkError = Color(OwnTVPalette.DarkError)
+val DarkBackground = Color(0xFF0B0B0D) // IPTV Player (style Cinéma) // Option A — nav + inter-panel gap surface
+val DarkSurface = Color(0xFF111113) // IPTV Player (style Cinéma)
+val DarkSurfaceContainerLowest = Color(0xFF09090B) // IPTV Player (style Cinéma)
+val DarkSurfaceContainerLow = Color(0xFF18181B) // IPTV Player (style Cinéma)
+val DarkSurfaceContainer = Color(0xFF1F1F23) // IPTV Player (style Cinéma)
+val DarkSurfaceContainerHigh = Color(0xFF27272A) // IPTV Player (style Cinéma)
+val DarkSurfaceContainerHighest = Color(0xFF323238) // IPTV Player (style Cinéma)
+val DarkOnSurface = Color(0xFFF4F4F5) // IPTV Player (style Cinéma)
+val DarkOnSurfaceVariant = Color(0xFFC4C4CC) // IPTV Player (style Cinéma)
+val DarkOutline = Color(0xFF8B8B94) // IPTV Player (style Cinéma)
+val DarkOutlineVariant = Color(0xFF3F3F46) // IPTV Player (style Cinéma)
+val DarkSecondary = Color(0xFFD4D4D8) // IPTV Player (style Cinéma)
+val DarkOnSecondary = Color(0xFF27272A) // IPTV Player (style Cinéma)
+val DarkSecondaryContainer = Color(0xFF3F3F46) // IPTV Player (style Cinéma)
+val DarkOnSecondaryContainer = Color(0xFFF4F4F5) // IPTV Player (style Cinéma)
+val DarkTertiary = Color(0xFFFDA4AF) // IPTV Player (style Cinéma)
+val DarkOnTertiary = Color(0xFF4C0519) // IPTV Player (style Cinéma)
+val DarkTertiaryContainer = Color(0xFF881337) // IPTV Player (style Cinéma)
+val DarkOnTertiaryContainer = Color(0xFFFFE4E6) // IPTV Player (style Cinéma)
+val DarkError = Color(0xFFFFB4AB) // IPTV Player (style Cinéma)
 
 // ---------------- LIGHT (M3 light) ----------------
 val LightBackground = Color(OwnTVPalette.LightBackground)
