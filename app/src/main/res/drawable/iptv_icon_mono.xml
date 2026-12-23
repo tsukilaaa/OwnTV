@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TSK TV : logo genere par outils-logo-gen.ps1 (texte Arial Black converti en traces). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<group android:translateX="6.63" android:translateY="6.63" android:scaleX="0.79" android:scaleY="0.79"><path android:fillColor="#FFF4F4F5" android:pathData="M22,60a38,38 0,1,1 76,0a38,38 0,1,1 -76,0zM50,42L78,60L50,78Z" android:fillType="evenOdd"/></group>
+</vector>

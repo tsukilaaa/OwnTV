@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TSK TV : nom de l'appli dans les textes (gÃ©nÃ©rÃ©). Liens et crÃ©dits OwnTV conservÃ©s (GPLv3). -->
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_icon_restart_message">Elegiste un ícono y un logo nuevos. Se aplicarán cuando TSK TV se reinicie.</string>
+    <string name="app_icon_restart_title">¿Reiniciar TSK TV?</string>
+    <string name="auto_start_notification_text">TSK TV se abre cuando la TV se reactiva</string>
+    <string name="common_own_tv_user">Usuario de TSK TV</string>
+    <string name="companion_add_page_title">TSK TV — Agregar fuente</string>
+    <string name="companion_backup_description">Elige un archivo de copia de seguridad de TSK TV (.own o un archivo .json antiguo) y presiona Enviar. Se transferirá al TV; toma el control remoto y elige allí qué deseas restaurar.</string>
+    <string name="companion_backup_page_title">TSK TV — Restaurar copia de seguridad</string>
+    <string name="companion_download_page_title">TSK TV — Descargar copia de seguridad</string>
+    <string name="companion_edit_page_title">TSK TV — Editar fuente</string>
+    <string name="companion_image_page_title">TSK TV — Imagen de fondo</string>
+    <string name="companion_pin_page_title">TSK TV — Ingresar PIN</string>
+    <string name="companion_saved_page_title">TSK TV — Enviado</string>
+    <string name="content_epg_own_player">Reproductor de TSK TV</string>
+    <string name="content_exit_owntv">¿Salir de TSK TV?</string>
+    <string name="content_storage_folder_fallback">Tu carpeta de descargas no está disponible ahora, así que las descargas se guardan en la carpeta propia de TSK TV hasta que vuelva.</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> quiere sincronizarse por sí solo con este dispositivo siempre que TSK TV esté abierto en los dos. Solo entra lo que permitas en este dispositivo, y cualquiera de los dos puede desactivarlo.</string>
+    <string name="local_auto_sync_listen_description">Activado: los dispositivos vinculados pueden sincronizarse con este siempre que TSK TV esté abierto aquí. Desactivado: solo mientras el modo de sincronización está activado.</string>
+    <string name="local_sync_browser_body">Esta dirección es para la app de TSK TV en tu otro dispositivo. Abre allí la Sincronización local y elige este dispositivo de la lista.</string>
+    <string name="local_sync_browser_title">Sincronización local de TSK TV</string>
+    <string name="local_sync_error_unreachable">No se pudo contactar con este dispositivo. En él, abre TSK TV → Más → Sincronización local y activa el Modo de sincronización. Ambos deben estar en la misma red Wi-Fi.</string>
+    <string name="player_trailer_blocked_title">Este tráiler no se puede reproducir en TSK TV</string>
+    <string name="recovery_title">TSK TV no pudo abrir su base de datos</string>
+    <string name="settings_app_icon_sheet_mobile">Cómo aparece TSK TV en tu pantalla principal. La app se reinicia una vez.</string>
+    <string name="settings_app_icon_summary">Color del ícono y del logo de TSK TV</string>
+    <string name="settings_app_startup_description">Lo que abre TSK TV al iniciarse</string>
+    <string name="settings_auto_frame_rate_warning_description">Este dispositivo ejecuta Android <xliff:g id="android_version">%1$s</xliff:g>. Antes de Android 12, el TV no puede decirle a TSK TV a qué frecuencias de actualización puede cambiar sin problemas, por lo que cambiar la frecuencia puede poner la pantalla en negro durante uno o dos segundos, a veces más de una vez durante un programa.\n\nRecomendamos dejar la frecuencia de actualización automática desactivada aquí. Si tu TV hace el cambio sin problemas, actívala y compruébalo: puedes volver a cambiarla en cualquier momento.</string>
+    <string name="settings_auto_frame_rate_warning_description_mobile">Este dispositivo ejecuta Android <xliff:g id="android_version">%1$s</xliff:g>. Antes de Android 12, el dispositivo no puede decirle a TSK TV a qué frecuencias de actualización puede cambiar sin problemas, por lo que cambiar la frecuencia puede poner la pantalla en negro durante uno o dos segundos, a veces más de una vez durante un programa.\n\nRecomendamos dejar la frecuencia de actualización automática desactivada aquí. Si tu pantalla hace el cambio sin problemas, actívala y compruébalo: puedes volver a cambiarla en cualquier momento.</string>
+    <string name="settings_auto_start_boot_description">Abrir TSK TV cuando se enciende la TV</string>
+    <string name="settings_auto_start_wake_description">Abrir TSK TV cuando la TV sale del modo de espera</string>
+    <string name="settings_catchup_player_internal">Reproductor de TSK TV</string>
+    <string name="settings_dns_toggle_description">Resolver todas las consultas de dominios de TSK TV mediante un servidor DNS personalizado.</string>
+    <string name="settings_ffmpeg_audio_description">Activado: ExoPlayer también puede decodificar el sonido para el que el dispositivo no tiene decodificador, como DTS, TrueHD o MP2. Los decodificadores propios del dispositivo siguen teniendo prioridad. Desactivado: ExoPlayer usa solo los decodificadores del dispositivo. mpv siempre decodifica con FFmpeg. Al cambiarlo, TSK TV se reinicia.</string>
+    <string name="settings_ffmpeg_audio_restart_message">El decodificador de audio cambia cuando TSK TV se reinicia.</string>
+    <string name="settings_help_app_icon">El ícono de TSK TV en la pantalla principal del televisor. El iniciador puede tardar un momento en mostrar el cambio.</string>
+    <string name="settings_help_auto_start_boot">Abre TSK TV por sí solo cuando la TV termina de arrancar, en la pantalla elegida en Inicio de la aplicación. Android solo deja que una app se abra sola si puede mostrarse sobre otras apps, así que al activar esto se abre la pantalla de ese permiso. Algunas TV no lo ofrecen y, en ellas, el inicio automático no puede funcionar.</string>
+    <string name="settings_help_auto_start_wake">Abre TSK TV cada vez que la TV sale del modo de espera, también si la activaste para otra app. Si Inicio de la aplicación abre un canal, cada reactivación inicia esa emisión. Mientras esté activado, TSK TV mantiene un pequeño servicio en segundo plano con una notificación silenciosa. Como el inicio automático al encender, necesita permiso para mostrarse sobre otras apps.</string>
+    <string name="settings_help_brand_accent">El logotipo de TSK TV en el menú, Acerca de y la configuración muestra su triángulo de reproducción en tu color de acento. El ícono de la pantalla principal conserva sus colores.</string>
+    <string name="settings_help_fonts">La fuente que usa TSK TV en todas partes y el tamaño del texto. Las ventanas emergentes usan la misma fuente.</string>
+    <string name="settings_help_pip">Presiona Inicio o abre otra app mientras un video se reproduce en pantalla completa o en el minirreproductor y seguirá en una ventana pequeña sobre el resto de la TV. Abre TSK TV de nuevo para volver a pantalla completa; cierra la ventana para detener la reproducción. Multivista se queda en OwnTV.</string>
+    <string name="settings_help_startup">Lo que muestra TSK TV al iniciarse: Inicio, el último canal que viste, tus favoritos o un canal que elijas.</string>
+    <string name="settings_help_theme">TSK TV está pensado para el modo oscuro. Sistema sigue la configuración del propio televisor si la tiene; Claro va bien en una habitación luminosa.</string>
+    <string name="settings_help_update_startup">Busca una versión nueva cada vez que se inicia TSK TV y te avisa si hay una. No se instala nada sin preguntar.</string>
+    <string name="settings_language_contribution_qr_description">Código QR del resumen del proyecto de traducción de TSK TV</string>
+    <string name="settings_language_help_translate">Ayuda a traducir TSK TV a tu idioma</string>
+    <string name="settings_language_pick_help">Usar <xliff:g id="language">%1$s</xliff:g> en TSK TV, sin importar el idioma de la TV.</string>
+    <string name="settings_language_system_help">TSK TV sigue el idioma de la TV (ahora <xliff:g id="language">%1$s</xliff:g>). Elige uno abajo para usarlo solo en OwnTV.</string>
+    <string name="settings_live_tune_timeout_description">Si un canal en vivo no ha mostrado imagen para entonces, TSK TV deja de intentarlo y te avisa, en lugar de dejar una pantalla en negro mientras prueba todos sus reproductores. «Nunca» sigue intentándolo, lo que en un canal que tu proveedor eliminó puede tardar bastante más de un minuto. Las esperas que pide tu proveedor no se cuentan.</string>
+    <string name="settings_metadata_clear_advanced_message">Tu clave de API de TMDB y la dirección de tu servidor se eliminarán de este dispositivo, y TSK TV volverá al servicio compartido integrado con su parte diaria.</string>
+    <string name="settings_metadata_fair_share">El servicio de metadatos integrado lo comparten todos los usuarios de TSK TV, así que cada dispositivo recibe su propia parte cada día. Si agotas tu parte, las carátulas y las descripciones se pausan hasta que se renueve: la información de tu propia lista sigue funcionando con normalidad. Añadir tu propia clave de API de TMDB o tu servidor elimina el límite: es gratis y una clave personal prácticamente no tiene límite.</string>
+    <string name="settings_metadata_shared_worker_description">TSK TV Worker · sin configuración</string>
+    <string name="settings_proxy_description">Envía todo el tráfico y la reproducción de TSK TV mediante un proxy HTTP.</string>
+    <string name="settings_recording_timers_inexact">Este dispositivo no permite que TSK TV programe alarmas exactas, así que una grabación puede empezar unos minutos tarde. Las grabaciones empiezan antes para compensarlo.</string>
+    <string name="settings_restore_remote_description">En cualquier dispositivo con navegador en la misma Wi-Fi —un celular, una computadora u otra TV—, escanea el QR (o abre la URL), ingresa este PIN, elige tu archivo de respaldo de TSK TV y envíalo. Después eliges aquí qué restaurar.</string>
+    <string name="settings_sources_probe_unknown">TSK TV no pudo determinar cuántos canales permite este proveedor.</string>
+    <string name="settings_sources_probe_warning">Muchos proveedores nunca informan cuántos canales puedes ver al mismo tiempo, así que TSK TV lo averigua abriendo algunos y viendo cuáles siguen. Todo lo que se esté reproduciendo se detendrá, y esto puede tardar hasta dos minutos.</string>
+    <string name="settings_surround_forced_description">Sonido envolvente: envía Dolby/DTS a un receptor 5.1/7.1 real. Si se queda en silencio o tartamudea, TSK TV igual vuelve al estéreo y te avisa.</string>
+    <string name="setup_byo_source_description">TSK TV es un reproductor; agrega tu propia fuente Xtream, M3U o Stalker.</string>
+    <string name="setup_disclaimer">TSK TV es únicamente un reproductor multimedia. No incluye canales, listas de reproducción ni contenido. Tú eres responsable de agregar tus propias fuentes Xtream, M3U o Stalker a las que tengas acceso legal.</string>
+    <string name="setup_line_app_icon">Cómo aparece TSK TV en la pantalla principal de la TV</string>
+    <string name="setup_line_app_icon_mobile">Cómo aparece TSK TV en tu pantalla principal</string>
+    <string name="setup_set_up_owntv">Configurar TSK TV</string>
+    <string name="setup_sync_device_description">Copia todo desde tu otro dispositivo TSK TV por Wi-Fi</string>
+    <string name="setup_welcome_title">Te damos la bienvenida a TSK TV</string>
+    <string name="sports_alerts_footnote">Con TSK TV cerrado, las alertas suelen llegar en menos de un minuto. Si el teléfono pasa mucho tiempo quieto con la pantalla apagada, Android puede retenerlas hasta unos 15 minutos. La tarjeta de marcador en vivo no se retiene.</string>
+    <string name="sports_alerts_when_closed">Alertas con TSK TV cerrado</string>
+    <string name="sports_no_playlist_body">Los marcadores, tablas y alertas funcionan sin ella. Con una lista, TSK TV encuentra todos los canales que transmiten este partido.</string>
+    <string name="sports_sport_buttons_description">Mis deportes: solo lo que elegiste. Todos los deportes: todas las ligas que TSK TV conoce, lo que tarda más en cargar.</string>
+    <string name="update_ready">TSK TV v<xliff:g id="available">%1$s</xliff:g> está lista (tienes la v<xliff:g id="current">%2$s</xliff:g>).</string>
+</resources>

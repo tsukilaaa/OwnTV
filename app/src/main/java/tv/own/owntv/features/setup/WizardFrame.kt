@@ -80,9 +80,12 @@ internal fun WizardFrame(
             horizontalArrangement = Arrangement.spacedBy(14.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(44.mpx).background(LockupTile, RoundedCornerShape(12.mpx)), contentAlignment = Alignment.Center) {
-                OwnTVIcon(OwnTVIcon.PLAY, LockupMark, Modifier.size(22.mpx))
-            }
+            // TSK TV : la pleine lune rouge à la place du play sur tuile crème.
+            androidx.compose.foundation.Image(
+                androidx.compose.ui.res.painterResource(R.drawable.owntv_mark_tomato),
+                contentDescription = null,
+                modifier = Modifier.size(44.mpx),
+            )
             Text(stringResource(R.string.app_name), style = stageText(24, 800), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         StepDots(step, Modifier.align(Alignment.TopEnd).padding(end = 64.mpx, top = 66.mpx))

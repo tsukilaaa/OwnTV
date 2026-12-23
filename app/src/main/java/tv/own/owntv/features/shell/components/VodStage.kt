@@ -458,6 +458,32 @@ internal fun VodPosterArt(url: String?, placeholder: OwnTVIcon) {
     }
 }
 
+/** TSK TV : largeur → hauteur d'une jaquette horizontale (16:9, façon Netflix). */
+internal fun wideH(w: Dp): Dp = w * 9f / 16f
+
+/**
+ * TSK TV : jaquette horizontale. L'image large (backdrop) si elle existe ; sinon l'affiche verticale
+ * entière au centre, sur la même affiche agrandie et assombrie pour remplir le cadre.
+ */
+@Composable
+internal fun VodWideArt(backdrop: String?, poster: String?, placeholder: OwnTVIcon) {
+    Box(Modifier.fillMaxSize().background(StageColors.Ink.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+        when {
+            !backdrop.isNullOrBlank() ->
+                AsyncImage(model = backdrop, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            !poster.isNullOrBlank() -> {
+                AsyncImage(
+                    model = poster, contentDescription = null, contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.35f; scaleX = 1.15f; scaleY = 1.15f },
+                )
+                Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent, Color.Black.copy(alpha = 0.55f)))))
+                AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(vertical = 6.mpx))
+            }
+            else -> OwnTVIcon(placeholder, StageColors.Dim, Modifier.size(48.mpx))
+        }
+    }
+}
+
 /** The four sort orders, in order, with the line each shows when it is not the current one. */
 private val VodSorts = listOf(
     Triple(SortMode.PLAYLIST, R.string.content_sort_provider_order, R.string.content_sort_provider_order_hint),

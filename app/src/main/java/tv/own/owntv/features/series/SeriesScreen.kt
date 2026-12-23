@@ -672,7 +672,8 @@ private fun SeriesGrid(
                         // (a grid, not a single row). Glow room on every side.
                         val glowRoom = 24.mpx
                         val rowW = screenW - fx(84) - fx(64)
-                        val columns = ((rowW + 26.mpx) / 222.mpx).toInt().coerceAtLeast(1)
+                        val columns = ((rowW + 26.mpx) / 366.mpx).toInt().coerceAtLeast(1)
+                        val wideW = (rowW - 26.mpx * (columns - 1)) / columns // TSK TV : jaquettes 16:9
                         // A fixed gap under the toolbar that scrolling posters never enter; the grid's own
                         // top padding is only the room the focused poster's lift and ring need.
                         Spacer(Modifier.height(14.mpx))
@@ -690,7 +691,7 @@ private fun SeriesGrid(
                                     StagePoster(
                                         title = show.name,
                                         rating = show.rating?.takeIf { it > 0 }?.let(::vodRating),
-                                        width = 196.mpx, height = 294.mpx,
+                                        width = wideW, height = tv.own.owntv.features.shell.components.wideH(wideW),
                                         progress = seriesProgress[show.id],
                                         onClick = { onOpenAt(index); vm.openSeries(show) },
                                         onLongClick = { openMenu(show, index) },
@@ -711,7 +712,7 @@ private fun SeriesGrid(
                                                     else -> false
                                                 }
                                             },
-                                    ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                                    ) { tv.own.owntv.features.shell.components.VodWideArt(show.backdropUrl, posterOf(show), OwnTVIcon.SERIES) }
                                 }
                             }
                         }
@@ -836,7 +837,7 @@ private fun SeriesGrid(
                     }
                 } else {
                     // 156 × 234 posters 20 apart (5 across in an 860 panel); a wider panel gains columns.
-                    val columns = ((listW + 20.mpx) / 176.mpx).toInt().coerceAtLeast(1)
+                    val columns = ((listW + 20.mpx) / 296.mpx).toInt().coerceAtLeast(1)
                     val posterW = (listW - 20.mpx * (columns - 1)) / columns
                     // A fixed gap under the toolbar that scrolled posters never enter (as Cinematic).
                     Spacer(Modifier.height(20.mpx))
@@ -854,7 +855,7 @@ private fun SeriesGrid(
                                 StagePoster(
                                     title = show.name,
                                     rating = show.rating?.takeIf { it > 0 }?.let(::vodRating),
-                                    width = posterW, height = posterW * 1.5f,
+                                    width = posterW, height = tv.own.owntv.features.shell.components.wideH(posterW),
                                     compact = true,
                                     progress = seriesProgress[show.id],
                                     onClick = { onOpenAt(index); vm.openSeries(show) },
@@ -870,7 +871,7 @@ private fun SeriesGrid(
                                         .onPreviewKeyEvent { e ->
                                             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { openMenu(show, index); true } else false
                                         },
-                                ) { VodPosterArt(posterOf(show), OwnTVIcon.SERIES) }
+                                ) { tv.own.owntv.features.shell.components.VodWideArt(show.backdropUrl, posterOf(show), OwnTVIcon.SERIES) }
                             }
                         }
                     }

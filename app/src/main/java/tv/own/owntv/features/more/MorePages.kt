@@ -368,14 +368,14 @@ internal fun FavouritesPage(
                         line = stringResource(if (type == MediaType.MOVIE) R.string.search_movie else R.string.search_series),
                         onClick = { if (movie != null) onPlayMovie(id) else onOpenSeries(id) },
                         onLongClick = { returnTo = f; menu = Triple(type, id, name) },
-                        width = 200.mpx, height = 300.mpx,
+                        width = 340.mpx, height = tv.own.owntv.features.shell.components.wideH(340.mpx), // TSK TV : 16:9
                         modifier = Modifier.focusRequester(f),
                     ) {
-                        val art = movie?.posterUrl ?: series?.posterUrl
-                        if (!art.isNullOrBlank()) AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                        else Box(Modifier.fillMaxSize().background(StageColors.ControlFill), contentAlignment = Alignment.Center) {
-                            OwnTVIcon(if (movie != null) OwnTVIcon.MOVIES else OwnTVIcon.SERIES, StageColors.Dim, Modifier.size(40.mpx))
-                        }
+                        tv.own.owntv.features.shell.components.VodWideArt(
+                            movie?.backdropUrl ?: series?.backdropUrl,
+                            movie?.posterUrl ?: series?.posterUrl,
+                            if (movie != null) OwnTVIcon.MOVIES else OwnTVIcon.SERIES,
+                        )
                     }
                 }
             }

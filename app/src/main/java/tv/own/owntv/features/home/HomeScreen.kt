@@ -597,6 +597,7 @@ fun HomeScreen(
                                 key = { it.id },
                                 name = { it.name },
                                 poster = { it.posterUrl },
+                                backdrop = { it.backdropUrl },
                                 start = contentStart,
                                 onItemClick = onOpenMovie,
                                 onFocus = onNonHeroFocused,
@@ -611,6 +612,7 @@ fun HomeScreen(
                                 key = { it.id },
                                 name = { it.name },
                                 poster = { it.posterUrl },
+                                backdrop = { it.backdropUrl },
                                 start = contentStart,
                                 onItemClick = onOpenSeries,
                                 onFocus = onNonHeroFocused,
@@ -1243,14 +1245,14 @@ private fun ContinuePosterRow(
                 StagePoster(
                     title = item.title,
                     onClick = { onItemClick(item) },
-                    width = 196.mpx,
-                    height = 294.mpx,
+                    width = 340.mpx, // TSK TV : jaquettes 16:9
+                    height = tv.own.owntv.features.shell.components.wideH(340.mpx),
                     modifier = Modifier
                         .then(if (index == 0 && firstItemFocusRequester != null) Modifier.focusRequester(firstItemFocusRequester) else Modifier)
                         .tracked(track = track)
                         .onFocusChanged { if (it.hasFocus) onFocus() },
                 ) {
-                    AsyncImage(model = item.posterUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    tv.own.owntv.features.shell.components.VodWideArt(null, item.posterUrl, OwnTVIcon.MOVIES)
                 }
             }
         }
@@ -1265,6 +1267,7 @@ private fun <T> FavoritePosterRow(
     key: (T) -> Long,
     name: (T) -> String,
     poster: (T) -> String?,
+    backdrop: (T) -> String? = { null },
     start: Dp,
     onItemClick: (T) -> Unit,
     onFocus: () -> Unit,
@@ -1283,14 +1286,14 @@ private fun <T> FavoritePosterRow(
                 StagePoster(
                     title = name(item),
                     onClick = { onItemClick(item) },
-                    width = 196.mpx,
-                    height = 294.mpx,
+                    width = 340.mpx, // TSK TV : jaquettes 16:9
+                    height = tv.own.owntv.features.shell.components.wideH(340.mpx),
                     modifier = Modifier
                         .then(if (index == 0 && firstItemFocusRequester != null) Modifier.focusRequester(firstItemFocusRequester) else Modifier)
                         .tracked(track = track)
                         .onFocusChanged { if (it.hasFocus) onFocus() },
                 ) {
-                    AsyncImage(model = poster(item), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    tv.own.owntv.features.shell.components.VodWideArt(backdrop(item), poster(item), OwnTVIcon.MOVIES)
                 }
             }
         }
@@ -1329,8 +1332,8 @@ private fun TrendingPosterRow(
                         is TrendingHomeItem.Series -> item.series.name
                     },
                     onClick = { onItemClick(item) },
-                    width = 196.mpx,
-                    height = 294.mpx,
+                    width = 340.mpx, // TSK TV : jaquettes 16:9
+                    height = tv.own.owntv.features.shell.components.wideH(340.mpx),
                     rating = item.snapshot.rating?.let(::ratingText),
                     modifier = Modifier
                         .then(if (index == 0 && firstItemFocusRequester != null) Modifier.focusRequester(firstItemFocusRequester) else Modifier)
@@ -1342,15 +1345,10 @@ private fun TrendingPosterRow(
                             }
                         },
                 ) {
-                    AsyncImage(
-                        model = when (item) {
-                            is TrendingHomeItem.Movie -> item.movie.posterUrl
-                            is TrendingHomeItem.Series -> item.series.posterUrl
-                        },
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    when (item) {
+                        is TrendingHomeItem.Movie -> tv.own.owntv.features.shell.components.VodWideArt(item.movie.backdropUrl, item.movie.posterUrl, OwnTVIcon.MOVIES)
+                        is TrendingHomeItem.Series -> tv.own.owntv.features.shell.components.VodWideArt(item.series.backdropUrl, item.series.posterUrl, OwnTVIcon.SERIES)
+                    }
                 }
             }
         }

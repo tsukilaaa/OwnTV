@@ -40,6 +40,9 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
 
         /** Sports' Auto rebuild waits this long after launch, so it never competes with the first screen. */
         private const val SPORTS_START_DELAY_MS = 15_000L
+        private const val TSK_EPG_START_DELAY_MS = 20_000L
+        private const val TSK_EPG_URL = "https://xmltvfr.fr/xmltv/xmltv.xml.gz"
+        private const val TSK_EPG_PREF = "xmltvfr_added"
     }
 
     /** Application-lifetime scope for small fire-and-forget IO that must not touch the launch path. */
@@ -157,6 +160,29 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         appScope.launch {
             kotlinx.coroutines.delay(SPORTS_START_DELAY_MS)
             runCatching { GlobalContext.get().get<tv.own.owntv.core.sports.SportsRepository>().appStarted() }
+        }
+        // TSK TV : guide France xmltvfr.fr ajouté une seule fois (s'il est supprimé dans les réglages,
+        // il ne revient pas), puis téléchargé. Les mises à jour suivantes passent par le circuit normal.
+        appScope.launch {
+            kotlinx.coroutines.delay(TSK_EPG_START_DELAY_MS)
+            val prefs = getSharedPreferences("tsk_tv", MODE_PRIVATE)
+            if (prefs.getBoolean(TSK_EPG_PREF, false)) return@launch
+            runCatching {
+                val store = GlobalContext.get().get<tv.own.owntv.core.epg.EpgSourceStore>()
+                val repo = GlobalContext.get().get<tv.own.owntv.core.repository.EpgRepository>()
+                val src = store.getAll().firstOrNull { it.url == TSK_EPG_URL } ?: store.add("Guide France (xmltvfr.fr)", TSK_EPG_URL, null)
+                prefs.edit().putBoolean(TSK_EPG_PREF, true).apply()
+                val now = System.currentTimeMillis()
+                try {
+                    repo.refreshUrl(src.id, src.url, src.userAgent)
+                    store.setSynced(src.id, now, null)
+                } catch (c: kotlinx.coroutines.CancellationException) {
+                    throw c
+                } catch (e: Exception) {
+                    android.util.Log.w("TSKTV", "xmltvfr.fr : échec du téléchargement", e)
+                    store.setSynced(src.id, now, e.message)
+                }
+            }.onFailure { android.util.Log.w("TSKTV", "xmltvfr.fr : ajout impossible", it) }
         }
         // Local auto-sync: the paired-only listener and the moments a pass is tried (OwnTV to the
         // front or the back, the network back). Core owns what that means; no hourly check on a TV.

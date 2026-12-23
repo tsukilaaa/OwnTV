@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Launch-window background. Matches DarkBackground (#040E0B) so cold start is seamless. -->
-    <color name="owntv_window_bg">#040e0b</color>
-    <!-- Adaptive launcher icon background. -->
-    <color name="owntv_icon_bg">#050914</color>
+    <!-- Launch-window background. IPTV Player : noir « Cinéma » (#0B0B0D) so cold start is seamless. -->
+    <color name="owntv_window_bg">#0B0B0D</color>
+    <!-- Adaptive launcher icon background (IPTV Player : noir « Cinéma »). Requis par OwnTV v5.2.2. -->
+    <color name="owntv_icon_bg">#0B0B0D</color>
 </resources>
