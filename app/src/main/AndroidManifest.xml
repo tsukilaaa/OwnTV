@@ -100,6 +100,14 @@
              purpose: a script-family language switch still needs its one recreate (LocalizedContent).
              supportsPictureInPicture: Settings › Video player › Picture-in-picture when leaving the app;
              the window resizes the activity, which screenSize|smallestScreenSize|screenLayout keep alive. -->
+        <!-- TSK TV : blind test (page web dans les assets) -->
+        <activity
+            android:name=".features.blindtest.BlindTestActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
         <activity
             android:name=".MainActivityPetrol"
             android:banner="@drawable/owntv_banner_petrol"

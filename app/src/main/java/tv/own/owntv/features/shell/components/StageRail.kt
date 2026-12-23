@@ -166,6 +166,10 @@ fun StageRail(
         selected == MainSection.SEARCH || selected in visibleSections -> selected
         else -> StageRailOrder.firstOrNull { it in visibleSections } ?: MainSection.MORE
     }
+    // TSK TV : « Jeux » se place juste après Séries (ou Films, si Séries est masqué), sinon avant Plus.
+    var gamesOpen by remember { mutableStateOf(false) }
+    if (gamesOpen) tv.own.owntv.features.games.GamesMenu(onClose = { gamesOpen = false })
+    val gamesAfter = listOf(MainSection.SERIES, MainSection.MOVIES).firstOrNull { it in visibleSections }
     val items = StageRailOrder.filter { it == MainSection.SEARCH || it in visibleSections } + MainSection.MORE
 
     // Slide in from the edge (320 ms, or a snap with animations off) when the rail leaves HIDDEN. A rail
@@ -296,7 +300,20 @@ fun StageRail(
                 )
                 RailSeparator(shown)
             }
+            val gamesItem = @Composable {
+                RailItem(
+                    icon = OwnTVIcon.GAMES,
+                    label = "Jeux",
+                    trailing = null,
+                    detail = null,
+                    open = shown,
+                    namesAlpha = namesAlpha,
+                    active = false,
+                    onClick = { gamesOpen = true },
+                )
+            }
             items.forEach { section ->
+                if (gamesAfter == null && section == MainSection.MORE) gamesItem()
                 RailItem(
                     icon = section.stageIcon,
                     label = stringResource(section.labelRes),
@@ -309,6 +326,7 @@ fun StageRail(
                     onClick = { onSelect(section) },
                     modifier = if (section == focusSection) Modifier.focusRequester(selectedItemFocusRequester) else Modifier,
                 )
+                if (section == gamesAfter) gamesItem()
             }
             // Full height: the profile sits at the bottom, after the last separator.
             if (full) Spacer(Modifier.weight(1f))
